@@ -1,142 +1,340 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELORA BEAUTY</title>
-    <link rel="stylesheet"href="style.css">
-</head>
-<body>
-<header id="home">
-<h1>Elora Beauty</h1>
-<nav>
-<ul>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-<li><a href="#home">The main </a></li>
-<li><a href="#about">About Elora Beauty</a></li>
-<li><a href="#products">Products</a></li>
-<li><a href=#schedule>Working hours </a></li>
-<li><a href="#contact">Contact us </a></li>
-</ul>
-</header>
-<main>
-    <section id="about">
-        <h2>Elora Beauty</h2>
-        <img src="images/about.jpg" alt="عارضة زياء تضع احمر الشفاه من متجر Elora Beauty" width="500">
-        <p>
-            تاسس متجر <strong>Elora Beauty</strong> في عام <time datetime="2026">2026</time> ليقدم لك تشكيلة مختارة من افخم مستحضرات التجميل العالمية
-        </p>
-        <p>
-            نحرص في <strong>Elora Beauty</strong> على توفير منتجات اصلية وامنة واجود انواع المكياج
-        </p>
-        <blockquote>
-            "الجمال يبدا في اللحظة التي تقررين فيها ان تكوني نفسك"
-        </blockquote>
-        </section>
+:root {
+    --bg-cream: #FAF6F0;
+    --bg-sand: #F2EAE1;
+    --text-espresso: rgb(58, 46, 40);
+    --text-muted: #6E5D54;
+    --accent-gold: hsl(35, 45%, 52%);
+    --accent-gold-dark: #8C6A3E;
+    --border-soft: rgba(168, 134, 88, 0.25);
+    --white: #FFFFFF;
+}
 
- <section id="features - routine">
-    <h2>مميزاتنا وروتين المكياج </h2>
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
 
-    <h3>why Elora Beauty</h3>
-    <ul>
-        <li>منتجات اصلية  من افخم دور التجميل العالمية </li>
-        <li>تركيبات امنة وخاليه من المواد الكيميائية والمواد الضارة بالبشرة </li>
-        <li>ثبات عالي يدوم لساعات طويلة دون تكتل وبهتان </li>
-        <li>تغطية مثالية تمنح البشرة اشراقة طبيعية وملمسا مخمليا </li>
-        <li>تشكيلة متنوعة تناسب جميع انواع البشرة </li>
-        <li>منتجات مرخصة من وزارة الصحة</li>
-    </ul>
-    <h3>روتين المكياج المثالي بالترتيب </h3>
-    <ol>
-        <li>تهيئة البشرة وتنعيم المسام باستخدام برايمر مناسب </li>
-        <li>توحيد لون البشرة بتوزيع كةيم اساس سائل بالتساوي </li>
-        <li>تثبيت المكياج واضافة لمسة رائعة من البودرة </li>
-        <li>ابراز ملامح الوجه واضافه البونزر لمظهر دافئ</li>
-        <li>توحيد الحواجب ورسم العيون بالايلاينر والايشادو ثم تكثيف الرموش بالمسكارة </li>
-        <li> اكمال الاطلالة بوضع احمر شفاه او ملمع الشفاة المرطب </li>
-    </ol>
- </section>
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-espresso);
+    font-family: 'Georgia', 'Times New Roman', 'Segoe UI', Tahoma, serif;
+    line-height: 1.6;
+}
 
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
 
- <section id="schedule">
-    <h2>مواعيد العمل والاستشارات </h2>
-    <table>
-        <caption>جدول اوقات العمل في Elora Beauty</caption>
-        <thead>
-            <tr>
-                <th scope="col">اليوم </th>
-                <th scope="col">ساعات عمل المتجر </th>
-                <th scope="col">استشارات خبراء التجميل </th>
-                <th scope="col">حالة الحجز </th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <th scope="row">الاحد -الثلاثاء </th>
-                <td>10:00 صباحاً - 9:00 مساءً</td>
-                <td>12:00 ظهراً - 6:00 مساءً</td>
-                <td>متاح بدون موعد </td>
-            </tr>
+h1, h2, h3 {
+    color: var(--text-espresso);
+    font-weight: normal;
+}
 
-            <tr>
-                <th scope="row">الاربعاء-الخميس </th>
-                <td>10:00 صباحاً - 10:00 مساءً</td>
-                <td>2:00 ظهراً - 8:00 مساءً</td>
-                <td>بحجز مسبق </td>
-            </tr>
+h2 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-soft);
+}
 
-            <tr>
-                <th scope="row">الجمعة </th>
-                <td>2:00 ظهراً - 10:00 مساء</td>
-                <td>4:00 عصراً - 8:00 مساءً</td>
-                <td> بحجز مسبق </td>
-            </tr>
-            <tr>
-                <th scope="row">السبت </th>
-                <td>11:00 صباحاً - 9:00 مساءً</td>
-                <td>1:00 ظهراً - 7:00 مساءً</td>
-                <td>متاح بدون موعد </td>
-            </tr>
-        </tbody>
-    </table>
- </section>
+h3 {
+    font-size: 1.3rem;
+    color: var(--accent-gold-dark);
+    margin-bottom: 1rem;
+}
 
- <section id="Contact"> 
-    <h2>تواصلي معنا </h2>
-    <p>هل لديك استفسار حول منتجاتنا او ترغبين بحجز جلسة استشارة مجانية يسعدنا تواصلك معنا  </p>
-    <form actione="#" method="post">
-        <div>
-            <label for="full-name">الاسم الكامل :</label>
-            <input type="text" id="full-name" name="full_name" placeholder="ادخلي اسمك هنا "required>
-        </div>
+header {
+    background: linear-gradient(to left, #F2EAE1, #FAF6F0);
+    border-bottom: 1px solid var(--border-soft);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 1.5rem;
+}
 
-        <div>
-            <label for="user-email">البريد الإلكتروني:</label>
-                <input type="email" id="user-email" name="user_email" placeholder="example@email.com" required>
-        </div>
-        
-        <div>
-            <p> الجنس </p>
-        <input type="radio" id="gender-female" name="gender" value="female" required>
-        <label for="gender-female">انثى</label>
+.header-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
 
-        <input type="radio" id="gender-male" name="gender" value="male">
-                <label for="gender-male">ذكر</label>
-        </div>
-        
-          <div>
-            <label for="user-message">رسالتك أو استفسارك (اختياري):</label>
-                <textarea id="user-message" name="user_message" rows="4" placeholder="اكتبي رسالتك هنا..."></textarea>
-          </div> 
-          <button type="submit">ارسال الرسائل</button>  
+header h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--accent-gold-dark);
+}
 
-    </form>
- </section>
- </main>
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem;
+}
 
- <footer>
-    <p>&copy; 2026 Elora Beauty . جميع حقوق النشر محفوظة  </p>
- </footer>
+.nav-list a:link,
+.nav-list a:visited {
+    text-decoration: none;
+    color: var(--text-espresso);
+    font-size: 1rem;
+    padding: 0.3rem 0.6rem;
+    transition: color 0.3s ease;
+}
 
- </body>
- </html> 
+.nav-list a:hover {
+    color: var(--accent-gold-dark);
+    border-bottom: 1px solid var(--accent-gold);
+}
+
+main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+}
+
+.section-card {
+    background-color: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+}
+
+.badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: var(--accent-gold);
+    color: var(--white);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+    border-radius: 4px;
+}
+
+.about-text p {
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+blockquote {
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    background-color: var(--bg-sand);
+    border-right: 4px solid var(--accent-gold);
+    font-style: italic;
+    color: var(--text-espresso);
+    font-size: 1.1rem;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.feature-box {
+    background-color: var(--bg-cream);
+    padding: 1.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-soft);
+}
+
+.custom-list {
+    list-style: none;
+}
+
+.custom-list li {
+    position: relative;
+    padding-right: 1.4rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.98rem;
+}
+
+.custom-list li::before {
+    content: "✦";
+    position: absolute;
+    right: 0;
+    color: var(--accent-gold);
+}
+
+.custom-steps {
+    padding-right: 1.4rem;
+}
+
+.custom-steps li {
+    margin-bottom: 0.7rem;
+    font-size: 0.98rem;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    font-size: 0.95rem;
+}
+
+caption {
+    margin-bottom: 0.8rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+th, td {
+    padding: 0.9rem;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+thead th {
+    background-color: var(--bg-sand);
+    color: var(--text-espresso);
+}
+
+tbody tr:hover {
+    background-color: var(--bg-cream);
+}
+
+.contact-desc {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label,
+.radio-group span {
+    font-size: 0.95rem;
+    color: var(--text-espresso);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+    background-color: var(--bg-cream);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-espresso);
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    background-color: var(--white);
+}
+
+.radio-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.btn-submit {
+    background-color: var(--accent-gold-dark);
+    color: var(--white);
+    border: none;
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--text-espresso);
+}
+
+footer {
+    background-color: var(--bg-sand);
+    border-top: 1px solid var(--border-soft);
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr 1.2fr;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    header h1 {
+        font-size: 2.3rem;
+    }
+
+    .section-card {
+        padding: 2.8rem;
+    }
+
+    h2 {
+        font-size: 2.1rem;
+    }
+} 

@@ -52,3 +52,50 @@ font-weight: 400;
 letter-spacing: 3px;
 color: var(--ink-black);
 }
+section[id="features - routine"] ul,
+section[id="features - routine"] ol {
+padding-right: 24px;
+margin-bottom: 18px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+font-size: 14px;
+color: var(--ink-black);
+}
+section[id="features - routine"] li {
+ padding-block: 4px;
+}
+#schedule table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 12px;
+font-size: 13px;
+background-color: var(--bg-white);
+}
+#schedule caption {
+caption-side: top;
+text-align: right;
+font-size: 12px;
+letter-spacing: 1px;
+color: var(--ink-muted);
+margin-bottom: 12px;
+}
+#schedule th,
+#schedule td {
+border: 1px solid var(--border-warm);
+padding: 12px 14px;
+text-align: right;
+}
+#schedule thead th {
+background-color: var(--bg-sand);
+color: var(--ink-black);
+font-weight: 600;
+}
+#schedule tbody th {
+background-color: var(--bg-card-img);
+color: var(--ink-black);
+font-weight: 600;
+}
+#schedule tbody tr:hover {
+background-color: var(--bg-cream);
+}
