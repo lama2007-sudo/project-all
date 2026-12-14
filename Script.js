@@ -32,3 +32,38 @@ filtered.push(products[j]);
   });
 }
 showProducts(products);
+const searchlnput = document.getElementsById("product-search");
+const contactForm = document.querySelector("#contact form");
+if (searchlnput) {
+searchlnput.addEventListener("input", function(){
+const text = searchlnput.value.trim().toLowerCase();
+const results = [];
+for (let i = 0; i <products.length; i++) {
+const name = products[i].name.toLowerCase();
+const desc = products[i].desc.toLowerCase();
+if (name.includes(text) || desc.includes(text)) {
+results.push(products[i]);
+}
+}
+showProducts(results);
+});
+}
+if (contactForm) {
+const statusMessage = document.createElement("p");
+statusMessage.id="form-status";
+ contactForm.appendChild(statusMessage);
+ contactForm.addEventListener("submit", function (event){
+event.preventDefault();
+const fullNameInput = document.getElementById("full-name");
+const emailInput = document.getElementById("user-email");
+const fullName = fullNameInput ?
+fullNameInput.value.trim() : "";
+const email = emailInput ? emailInput.value.trim() :"";
+if (fullName==="" || email===""){
+statusMessage.textContent = "يرجى تعبئة الاسم الكامل والبريد الالكتروني";
+return;
+}
+statusMessage.textContent = "شكرا لتواصلك يا + fullName + تم استلام رسالتك بنجاح";
+contactForm.requestFullscreen();
+ });
+}
