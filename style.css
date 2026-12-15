@@ -1,13 +1,12 @@
-:root{
---bg-cream: #f7f4ef;
---bg-sand: #decaaf;
---bg-card-img: #f5f1eb;
---bg-white: #ffffff;
---ink-black: #171614;
---ink-muted: #635d53;
---border-warm: #e2dad0;
---font-serif: Georgia, "Times New Roman", serif;
---font-sans: "Helvetica Neue", Arial, sans-serif;
+:root {
+    --bg-cream: #f9eff1;      
+    --bg-sand: #f6cdd8;      
+    --bg-card-img: #f9eef1;   
+    --bg-white: #ffffff;      
+    --accent-rose: #c58c9a;    
+    --ink-black: #292024;      
+    --ink-muted: #7a6870;     
+    --border-warm: #edd0d9;    
 }
 *,
 *::before,
@@ -210,6 +209,15 @@ footer {
     color: var(--ink-muted);
     margin-top: 60px;
 }
+
+/*هون عدلنا حجم المنتجات */
+.product-card img {
+    width: 320px;         
+    height: 270px;        
+    object-fit: cover;   
+    border-radius: 8px;
+}
+
 
 @media (max-width: 768px) {
     header#home {

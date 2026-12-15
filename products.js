@@ -1,12 +1,10 @@
-
 const products = [
-    { id: 1, name: "قلم حواجب غوتشي - Gucci Eyebrow", category: "eyes", price: "120 شيكل", image: "images/eyes-brow-gucci.jpg", desc: "قلم تحديد حواجب دقيق وثابت من Gucci لإطلالة طبيعية." },
-    { id: 2, name: "آيلاينر إيف سان لوران - YSL Eyeliner", category: "eyes", price: "140 شيكل", image: "images/eyes-liner-ysl.jpg", desc: "آيلاينر أسود فاحم ومقاوم للماء من Yves Saint Laurent لرسمة حادة." },
-    { id: 3, name: "ماسكارا ديور شو - Dior Mascara", category: "eyes", price: "155 شيكل", image: "images/eyes-mascara-dior.jpg", desc: "ماسكارا Diorshow لتكثيف الرموش وتطويلها بشكل مذهل." },
-    { id: 4, name: "باليت ظلال عيون شانيل - Chanel Palette", category: "eyes", price: "240 شيكل", image: "images/eyes-palette-chanel.jpg", desc: "باليت آيشادو Chanel بألوان مخملية غنية تدوم طويلاً." },
-    { id: 5, name: "كريم أساس ديور - Dior Foundation", category: "face", price: "210 شيكل", image: "images/face-foundation-dior.jpg", desc: "كريم أساس Dior Forever لتغطية مثالية وملمس مخملي طبيعي." },
-    { id: 6, name: "بودرة وجه شانيل - Chanel Powder", category: "face", price: "195 شيكل", image: "images/face-powder-chanel.jpg", desc: "بودرة مضغوطة من Chanel لتثبيت المكياج وإعطاء ملمس ناعم." },
-    { id: 7, name: "ملمع شفاه شانيل - Chanel Gloss", category: "lips", price: "135 شيكل", image: "images/lips-gloss-chanel.jpg", desc: "ملمع شفاه Chanel لترطيب عميق ولمعان ساحر." },
-    { id: 8, name: "أحمر شفاه ديور - Dior Lipstick", category: "lips", price: "160 شيكل", image: "images/lips-lipstick-dior.jpg", desc: "أحمر شفاه Dior Rouge بلون غني وثبات استثنائي." },
-    { id: 9, name: "أحمر شفاه إيف سان لوران - YSL Lipstick", category: "lips", price: "165 شيكل", image: "images/lips-lipstick-ysl.jpg", desc: "أحمر شفاه YSL الفاخر بلمسة كريمية رطبة ومريحة." }
+    { id: 1, name: "ملمع شفاه إلف ليب أويل - e.l.f. Glow Reviver Lip Oil", category: "lips", price: "45 ₪", image: "image_4.jpg", desc: "زيت وملمع شفاه مرطب يمنحكِ لمعاناً زجاجياً ساحراً ولوناً وردياً دافئاً دون أي شعور باللزوجة." },
+    { id: 2, name: "ماسكارا مايبيلين سكاي هاي - Maybelline Sky High", category: "eyes", price: "65 ₪", image: "image_5.jpg", desc: "ماسكارا لتطويل وتكثيف الرموش بتركيبة خفيفة تدوم 12 ساعة لنظرة آسرة ورموش تصل للسماء." },
+    { id: 3, name: "بودرة التثبيت إيزي بيك من هدى بيوتي - Huda Beauty Easy Bake", category: "face", price: "175 ₪", image: "image_6.jpg", desc: "بودرة حرة فائقة النعومة بلون وردي حريري تثبت المكياج وتخفي المسام لإطلالة مخملية مشرقة." },
+    { id: 4, name: "بلاشر مضغوط مخملي - Silky Rose Blush", category: "face", price: "55 ₪", image: "image_10.jpg", desc: "أحمر خدود مضغوط بمرآة مدمجة يمنح وجنتيكِ تورداً طبيعياً ناعماً بلمسة واحدة تدوم طويلاً." },
+    { id: 5, name: "ستيك بلاشر كريمي دوز أوف كولورز - Dose of Colors Blush Stick", category: "face", price: "95 ₪", image: "image_9.jpg", desc: "أحمر خدود كريمي بتصميم قلب أنيق، ينساب بنعومة على البشرة ليندمج بسهولة ويمنحكِ توهجاً صحياً." },
+    { id: 6, name: "بخاخ تثبيت المكياج إيزي بيك - Huda Beauty Setting Spray", category: "face", price: "155 ₪", image: "image_7.jpg", desc: "رذاذ تثبيت منعش يحافظ على ثبات مكياجكِ طوال اليوم ويمنح بشرتكِ ملمساً ناعماً ومظهراً متألقاً." },
+    { id: 7, name: "ملمع شفاه كيكو ميلانو - KIKO Milano 3D Hydra Lipgloss", category: "lips", price: "70 ₪", image: "image_8.jpg", desc: "ملمع شفاه غني بحبيبات اللؤلؤ الوردية البراقة لامتلاء فوري ولمعان ثلاثي الأبعاد يخطف الأنظار." },
+    { id: 8, name: "ستيك متعدد الاستخدامات من إلف - e.l.f. Monochromatic Multi-Stick", category: "face", price: "40 ₪", image: "image_1 (1).jpg", desc: "قلم كريمي عملي 3 في 1 للخدود والشفاه والعيون، يضفي لمسة لونية دافئة ومشرقة في ثوانٍ." }
 ];
