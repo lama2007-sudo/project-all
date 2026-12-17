@@ -14,6 +14,7 @@ productsList.innerHTML = "";
 <span>${item.price}</span>
 </div> `;
 }
+addButtonsToCards();
 }
 for (let i = 0; i < filterButtons.length; i++) {
 filterButtons[i].addEventListener("click", function () {

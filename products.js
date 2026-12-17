@@ -8,3 +8,82 @@ const products = [
     { id: 7, name: "ملمع شفاه كيكو ميلانو - KIKO Milano 3D Hydra Lipgloss", category: "lips", price: "70 ₪", image: "image_8.jpg", desc: "ملمع شفاه غني بحبيبات اللؤلؤ الوردية البراقة لامتلاء فوري ولمعان ثلاثي الأبعاد يخطف الأنظار." },
     { id: 8, name: "ستيك متعدد الاستخدامات من إلف - e.l.f. Monochromatic Multi-Stick", category: "face", price: "40 ₪", image: "image_1 (1).jpg", desc: "قلم كريمي عملي 3 في 1 للخدود والشفاه والعيون، يضفي لمسة لونية دافئة ومشرقة في ثوانٍ." }
 ];
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let $count = document.querySelector("#count");
+let $total = document.querySelector("#total");
+let $cartItems = document.querySelector("#cart-item");
+let $cartBox = document.querySelector("#cart-box");
+let $cartToggle = document.querySelector("#cart-toggle");
+let $cartPanel = document.querySelector("#cart-panel");
+if ($cartBox) {
+$cartBox.style.position = "fixed";
+$cartBox.style.top = "15px";
+$cartBox.style.right = "15px";
+$cartBox.style.zIndex = "1000";
+}
+if ($cartPanel) {
+$cartPanel.style.background = "#ffffff";
+ $cartPanel.style.border = "1px solid #e598b3";
+$cartPanel.style.padding = "10px";
+$cartPanel.style.marginTop = "6px";
+}
+if ($cartToggle && $cartPanel) {
+$cartToggle.addEventListener("click", function () {
+ if ($cartPanel.style.display === "none") {
+$cartPanel.style.display = "block";
+} else {
+ $cartPanel.style.display = "none";
+ }
+});
+}
+function saveCart() {
+localStorage.setItem("cart", JSON.stringify(cart));
+}
+function renderCart() {
+if ($count) {
+$count.innerText = cart.length;
+}
+if ($cartItems) {
+ $cartItems.innerHTML = "";
+ }
+ let $total = 0;
+ for (let j = 0; j < cart.length; j++) {
+let item = cart[j];
+let priceNum = parseFloat(item.price);
+total = total + priceNum;
+if ($cartItems) {
+let $p = document.createElement("p");
+$p.innertext = item.name + " - " + priceNum + " ₪";
+$cartItems.appendChild($p);
+}
+}
+if ($total) {
+$total.innerText = "Total: " + total + " ₪";
+}
+}
+function addButtonsToCards() {
+let $cards = document.querySelectorAll("#products-list .product-card");
+for (let i = 0; i < $cards.length; i++) {
+let $card = $cards[i];
+let product = products[i];
+if ($card.querySelector(".add-cart-btn")) {
+continue;
+}
+let $btn = document.createElement("button");
+$btn.className = "add-cart-btn";
+$btn.innerText = "Add to cart";
+$btn.addEventListener("click", function () {
+cart.push({
+id: product.id,
+name: product.name,
+price: product.price
+});
+saveCart();
+renderCart();
+$btn.innerText = "Added ✔︎";
+});
+$card.appendChild($btn);
+}
+}
+addButtonsToCards();
+renderCart();
