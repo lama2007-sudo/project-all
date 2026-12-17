@@ -11,7 +11,7 @@ const products = [
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 let $count = document.querySelector("#count");
 let $total = document.querySelector("#total");
-let $cartItems = document.querySelector("#cart-item");
+let $cartItems = document.querySelector("#cart-items");
 let $cartBox = document.querySelector("#cart-box");
 let $cartToggle = document.querySelector("#cart-toggle");
 let $cartPanel = document.querySelector("#cart-panel");
@@ -39,26 +39,41 @@ $cartPanel.style.display = "block";
 function saveCart() {
 localStorage.setItem("cart", JSON.stringify(cart));
 }
+function getPriceNumber(priceValue) {
+let text = String(priceValue);
+let cleaned = "";
+for (let k = 0; k < text.length; k++) {
+ let ch = text[k];
+ if ((ch >= "0" && ch <= "9") || ch === ".") {
+cleaned = cleaned + ch;
+ }
+}
+let num = Number(cleaned);
+if (isNaN(num)) {
+ return 0;
+}
+return num;
+}
 function renderCart() {
-if ($count) {
-$count.innerText = cart.length;
+ if ($count) {
+ $count.innerText = cart.length;
 }
 if ($cartItems) {
  $cartItems.innerHTML = "";
- }
- let $total = 0;
+}
+let total = 0;
  for (let j = 0; j < cart.length; j++) {
 let item = cart[j];
-let priceNum = parseFloat(item.price);
-total = total + priceNum;
-if ($cartItems) {
-let $p = document.createElement("p");
-$p.innertext = item.name + " - " + priceNum + " ₪";
-$cartItems.appendChild($p);
-}
+ let priceNum = getPriceNumber(item.price);
+ total = total + priceNum;
+ if ($cartItems) {
+ let $p = document.createElement("p");
+ $p.innerText = item.name + " - " + priceNum + " ₪";
+ $cartItems.appendChild($p);
+ }
 }
 if ($total) {
-$total.innerText = "Total: " + total + " ₪";
+ $total.innerText = "Total: " + total + " ₪";
 }
 }
 function addButtonsToCards() {
