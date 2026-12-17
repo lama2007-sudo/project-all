@@ -493,3 +493,39 @@ line-height: 1.75;
 }
 `;
 document.head.appendChild(fontStyle);
+
+/* هاد كود عجلة الحظ */
+// === عجلة الحظ - Elora Beauty ===
+const wheelSec = document.createElement("section");
+wheelSec.style.cssText = "max-width:600px;margin:30px auto;padding:25px;background:#fff5f8;border:2px solid #e598b3;border-radius:16px;text-align:center;";
+
+wheelSec.innerHTML = `
+  <h2 style="color:#96385a;margin-bottom:15px;">جربي حظك ✨</h2>
+  <div style="position:relative;width:240px;height:240px;margin:0 auto 20px;">
+    <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);border-left:12px solid transparent;border-right:12px solid transparent;border-top:20px solid #96385a;z-index:2;"></div>
+    <div id="wheel" style="position:relative;width:100%;height:100%;border-radius:50%;border:5px solid #e598b3;overflow:hidden;transition:transform 3s ease-out;background:conic-gradient(#e598b3 0 90deg,#f6cdd8 90deg 180deg,#edd0d9 180deg 270deg,#ffe4ee 270deg 360deg);">
+      <span style="position:absolute;top:25%;right:14%;font-weight:bold;color:#3b1e29;font-size:14px;">خصم 15%</span>
+      <span style="position:absolute;bottom:25%;right:18%;font-weight:bold;color:#3b1e29;font-size:14px;">هدية 🎁</span>
+      <span style="position:absolute;bottom:25%;left:12%;font-weight:bold;color:#3b1e29;font-size:14px;">شحن مجاني</span>
+      <span style="position:absolute;top:25%;left:16%;font-weight:bold;color:#3b1e29;font-size:14px;">حظ أوفر</span>
+    </div>
+  </div>
+  <button id="spin-btn" style="background:#96385a;color:#fff;border:none;padding:10px 28px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;">دوّري العجلة</button>
+  <p id="wheel-res" style="color:#96385a;font-weight:bold;margin-top:15px;min-height:24px;"></p>
+`;
+
+document.getElementById("contact").before(wheelSec);
+
+let deg = 0;
+const prizes = ["حظ أوفر 💕", "شحن مجاني 🚚", "هدية مع طلبك 🎁", "خصم 15% — كود: ELORA15"];
+
+document.getElementById("spin-btn").onclick = () => {
+  deg += 1080 + Math.floor(Math.random() * 360);
+  document.getElementById("wheel").style.transform = `rotate(${deg}deg)`;
+  document.getElementById("wheel-res").textContent = "جاري التدوير...";
+
+  setTimeout(() => {
+    const index = Math.floor((deg % 360) / 90);
+    document.getElementById("wheel-res").textContent = prizes[index];
+  }, 3000);
+};
