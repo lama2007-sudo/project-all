@@ -9,96 +9,120 @@ const products = [
     { id: 8, name: "ستيك متعدد الاستخدامات من إلف - e.l.f. Monochromatic Multi-Stick", category: "face", price: "40 ₪", image: "image_1 (1).jpg", desc: "قلم كريمي عملي 3 في 1 للخدود والشفاه والعيون، يضفي لمسة لونية دافئة ومشرقة في ثوانٍ." }
 ];
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
-let $count = document.querySelector("#count");
-let $total = document.querySelector("#total");
-let $cartItems = document.querySelector("#cart-items");
-let $cartBox = document.querySelector("#cart-box");
-let $cartToggle = document.querySelector("#cart-toggle");
-let $cartPanel = document.querySelector("#cart-panel");
-if ($cartBox) {
-$cartBox.style.position = "fixed";
-$cartBox.style.top = "15px";
-$cartBox.style.right = "15px";
-$cartBox.style.zIndex = "1000";
+const $count = document.querySelector("#count");
+const $total = document.querySelector("#total");
+const $cartItems = document.querySelector("#cart-items");
+const $cartBox = document.querySelector("#cart-box");
+const $cartToggle = document.querySelector("#cart-toggle");
+const $cartPanel = document.querySelector("#cart-panel");
+
+//تنسيق عشان السلة
+if ($cartBox) $cartBox.style.cssText = "position:fixed;top:15px;left:15px;z-index:1000;direction:rtl;";
+if ($cartPanel) $cartPanel.style.cssText = "display:none;width:270px;background:#fff5f8;border:2px solid #e598b3;border-radius:12px;padding:12px;margin-top:6px;";
+
+/*تفريغ السلة*/
+if ($cartPanel && !document.querySelector("#clear-cart-btn")) {
+    const $clear = document.createElement("button");
+    $clear.id = "clear-cart-btn";
+    $clear.innerText = "تفريغ السلة 🗑️";
+    $clear.style.cssText = "width:100%;margin-top:8px;padding:7px;background:#ffe4ee;color:#96385a;border:1px solid #e598b3;border-radius:8px;cursor:pointer;font-weight:bold;";
+    $clear.onclick = () => { cart = []; saveCart(); renderCart(); };
+    $cartPanel.appendChild($clear);
 }
-if ($cartPanel) {
-$cartPanel.style.background = "#ffffff";
- $cartPanel.style.border = "1px solid #e598b3";
-$cartPanel.style.padding = "10px";
-$cartPanel.style.marginTop = "6px";
-}
+
 if ($cartToggle && $cartPanel) {
-$cartToggle.addEventListener("click", function () {
- if ($cartPanel.style.display === "none") {
-$cartPanel.style.display = "block";
-} else {
- $cartPanel.style.display = "none";
- }
-});
+    $cartToggle.onclick = () => {
+        $cartPanel.style.display = $cartPanel.style.display === "none" ? "block" : "none";
+    };
 }
+
 function saveCart() {
-localStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem("cart", JSON.stringify(cart));
 }
-function getPriceNumber(priceValue) {
-let text = String(priceValue);
-let cleaned = "";
-for (let k = 0; k < text.length; k++) {
- let ch = text[k];
- if ((ch >= "0" && ch <= "9") || ch === ".") {
-cleaned = cleaned + ch;
- }
+
+function getPriceNumber(price) {
+    return Number(String(price).replace(/[^\d.]/g, "")) || 0;
 }
-let num = Number(cleaned);
-if (isNaN(num)) {
- return 0;
-}
-return num;
-}
+
 function renderCart() {
- if ($count) {
- $count.innerText = cart.length;
+    if ($count) $count.innerText = cart.length;
+    if ($cartItems) $cartItems.innerHTML = cart.length ? "" : "<p style='text-align:center;color:#96385a;'>السلة فارغة</p>";
+
+    let total = 0;
+    cart.forEach((item, index) => {
+        const priceNum = getPriceNumber(item.price);
+        total += priceNum;
+        if ($cartItems) {
+            const p = document.createElement("p");
+            p.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin:6px 0;font-size:13px;";
+            p.innerHTML = `<span>${item.name} - ${priceNum} ₪</span> <button style="background:none;border:none;cursor:pointer;">❌</button>`;
+            p.querySelector("button").onclick = () => { cart.splice(index, 1); saveCart(); renderCart(); };
+            $cartItems.appendChild(p);
+        }
+    });
+
+    if ($total) $total.innerText = "الإجمالي: " + total + " ₪";
 }
-if ($cartItems) {
- $cartItems.innerHTML = "";
-}
-let total = 0;
- for (let j = 0; j < cart.length; j++) {
-let item = cart[j];
- let priceNum = getPriceNumber(item.price);
- total = total + priceNum;
- if ($cartItems) {
- let $p = document.createElement("p");
- $p.innerText = item.name + " - " + priceNum + " ₪";
- $cartItems.appendChild($p);
- }
-}
-if ($total) {
- $total.innerText = "Total: " + total + " ₪";
-}
-}
-function addButtonsToCards() {
-let $cards = document.querySelectorAll("#products-list .product-card");
-for (let i = 0; i < $cards.length; i++) {
-let $card = $cards[i];
-let product = products[i];
-if ($card.querySelector(".add-cart-btn")) {
-continue;
-}
-let $btn = document.createElement("button");
-$btn.className = "add-cart-btn";
-$btn.innerText = "Add to cart";
-$btn.addEventListener("click", function () {
-cart.push({
-id: product.id,
-name: product.name,
-price: product.price
-});
+
+function addButtonsToCards() {   document.querySelectorAll("#products-list .product-card").forEach((card, i) => {
+if (card.querySelector(".add-cart-btn")) return;
+const name = card.querySelector("h3")?.innerText.trim();
+const product = products.find(p => p.name === name) || products[i];
+const btn = document.createElement("button");
+btn.className = "add-cart-btn";
+btn.innerText = "أضيفي للسلة 🛒";
+btn.style.cssText = "width:100%;padding:8px;background:#96385a;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:bold;";
+btn.onclick = () => {
+cart.push({ id: product.id, name: product.name, price: product.price });
 saveCart();
 renderCart();
-$btn.innerText = "Added ✔︎";
+btn.innerText = "تمت الإضافة ✔";
+};
+card.appendChild(btn);
 });
-$card.appendChild($btn);
 }
-}
+
 addButtonsToCards();
-renderCart();
+renderCart();  
+
+/*تاكيد الشراء */ 
+
+if ($cartPanel && !document.querySelector("#checkout-btn")) {
+    const $checkout = document.createElement("button");
+    $checkout.id = "checkout-btn";
+    $checkout.innerText = "تأكيد الشراء ✅";
+    $checkout.style.cssText = "width:100%;margin-top:6px;padding:8px;background:#96385a;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:bold;";
+
+    const $orderForm = document.createElement("div");
+    $orderForm.style.cssText = "display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #e598b3;";
+    $orderForm.innerHTML = `
+        <input id="cust-name" type="text" placeholder="الاسم الكامل" style="width:100%;padding:6px;margin-bottom:5px;border:1px solid #e598b3;border-radius:6px;box-sizing:border-box;">
+        <input id="cust-phone" type="tel" placeholder="رقم الهاتف" style="width:100%;padding:6px;margin-bottom:5px;border:1px solid #e598b3;border-radius:6px;box-sizing:border-box;">
+        <input id="cust-address" type="text" placeholder="عنوان المنزل" style="width:100%;padding:6px;margin-bottom:6px;border:1px solid #e598b3;border-radius:6px;box-sizing:border-box;">
+        <button id="confirm-order-btn" style="width:100%;padding:7px;background:#782946;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">تم ✔️</button>
+    `;
+
+    $checkout.onclick = () => {
+        if (!cart.length) return alert("السلة فارغة! أضيفي منتجات أولاً 🌸");
+        $orderForm.style.display = $orderForm.style.display === "none" ? "block" : "none";
+    };
+
+    $orderForm.querySelector("#confirm-order-btn").onclick = () => {
+        const name = $orderForm.querySelector("#cust-name").value.trim();
+        const phone = $orderForm.querySelector("#cust-phone").value.trim();
+        const address = $orderForm.querySelector("#cust-address").value.trim();
+
+        if (!name || !phone || !address) return alert("يرجى تعبئة الاسم والرقم والعنوان 🌸");
+
+      alert(`تم تأكيد طلبك بنجاح يا ${name} 💕\nسيتم التواصل معك على الرقم: ${phone}\nالتوصيل إلى: ${address}`);
+        cart = [];
+        saveCart();
+        renderCart();
+        $orderForm.style.display = "none";
+        $cartPanel.style.display = "none";
+        $orderForm.querySelectorAll("input").forEach(inp => inp.value = "");
+    };
+
+    $cartPanel.appendChild($checkout);
+    $cartPanel.appendChild($orderForm);
+}
